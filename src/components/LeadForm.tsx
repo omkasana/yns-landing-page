@@ -22,7 +22,7 @@ export const LeadForm = () => {
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="mt-5 space-y-4">
             <div>
               <label className="mb-1 block text-xs font-medium text-text-primary">
                 Phone number
@@ -33,7 +33,7 @@ export const LeadForm = () => {
                 className="w-full rounded-lg border border-border-light bg-bg-surface px-3 py-3 text-sm text-text-primary outline-none focus:border-accent-primary focus:bg-bg-main focus:ring-2 focus:ring-accent-primary/20"
               />
             </div>
-            <div>
+            {/* <div>
               <label className="mb-1 block text-xs font-medium text-text-primary">
                 Email (optional)
               </label>
@@ -42,10 +42,10 @@ export const LeadForm = () => {
                 placeholder="you@example.com"
                 className="w-full rounded-lg border border-border-light bg-bg-surface px-3 py-3 text-sm text-text-primary outline-none focus:border-accent-primary focus:bg-bg-main focus:ring-2 focus:ring-accent-primary/20"
               />
-            </div>
+            </div> */}
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {/* <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="mb-1 block text-xs font-medium text-text-primary">
                 Preferred configuration
@@ -67,7 +67,7 @@ export const LeadForm = () => {
                 <option>Undecided</option>
               </select>
             </div>
-          </div>
+          </div> */}
 
           <button
             type="submit"

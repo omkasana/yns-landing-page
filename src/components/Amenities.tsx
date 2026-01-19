@@ -156,7 +156,7 @@ export const AmenitiesSection = () => {
                 <div className="mx-auto max-w-6xl px-4 md:px-6 lg:px-8">
                     <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12 lg:gap-16 items-center">
                         {/* Left - Amenities List */}
-                        <div className="order-2 md:order-1">
+                        {/* <div className="order-2 md:order-1">
                             <h3 className="text-xl font-semibold text-text-primary sm:text-2xl mb-6">
                                 World-Class Amenities
                             </h3>
@@ -190,16 +190,16 @@ export const AmenitiesSection = () => {
                                     </div>
                                 ))}
                             </div>
-                        </div>
+                        </div> */}
 
                         {/* Right - Image */}
-                        <div className="relative overflow-hidden rounded-2xl shadow-2xl h-[350px] md:h-[500px] lg:h-[550px] order-1 md:order-2">
+                        {/* <div className="relative overflow-hidden rounded-2xl shadow-2xl h-[350px] md:h-[500px] lg:h-[550px] order-1 md:order-2">
                             <img
                                 src="/images/lifestyle-benefits.webp"
                                 alt="Premium amenities and lifestyle"
                                 className="h-full w-full object-cover"
                             />
-                        </div>
+                        </div> */}
                     </div>
                 </div>
             </section>

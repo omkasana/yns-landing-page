@@ -178,7 +178,7 @@ export const ContactSection = () => {
                                     </div>
                                 </div>
 
-                                <div>
+                                {/* <div>
                                     <label className="block text-sm font-medium text-text-primary mb-2">Email Address</label>
                                     <input
                                         type="email"
@@ -189,7 +189,7 @@ export const ContactSection = () => {
 
                                         placeholder="Enter your email"
                                     />
-                                </div>
+                                </div> */}
 
                                 {/* Optional Fields - 2 Rows */}
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -221,13 +221,15 @@ export const ContactSection = () => {
                                             <option value="">Select...</option>
                                             <option value="2BHK">2BHK</option>
                                             <option value="3BHK">3BHK</option>
+                                            <option value="4BHK">4BHK</option>
+                                            <option value="Indipendent Floor">Indipendent Floor</option>
                                             <option value="Land">Land</option>
                                             <option value="Plots">Plots</option>
                                         </select>
                                     </div>
                                 </div>
 
-                                <div>
+                                {/* <div>
                                     <label className="block text-sm font-medium text-text-primary mb-2">Message</label>
                                     <textarea
                                         name="message"
@@ -238,7 +240,7 @@ export const ContactSection = () => {
 
                                         placeholder="Tell us about your requirements"
                                     />
-                                </div>
+                                </div> */}
 
                                 <button
                                     type="submit"

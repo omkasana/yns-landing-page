@@ -150,7 +150,7 @@ export default function Home() {
 
 
         {/* Interior Gallery Section */}
-        <section className="bg-bg-surface py-16">
+        <section className="bg-bg-surface py-">
           <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
             {/* Title with underline */}
             <div className="flex flex-col items-center mb-12">

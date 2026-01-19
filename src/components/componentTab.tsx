@@ -15,14 +15,14 @@ export const ComponentTab = () => {
   const galleryImages = {
     exterior: [
   { src: '/exterior/exterior01.jpg', alt: 'Exterior view', offset: 'mt-8' },
-  { src: '/exterior/exterior02.jpg', alt: 'Exterior view', offset: 'mb-8' },
-  { src: '/exterior/exterior03.jpg', alt: 'Exterior view', offset: 'mt-12' },
-  { src: '/exterior/exterior04.jpg', alt: 'Exterior view', offset: 'mb-12' },
+  //{ src: '/exterior/exterior02.jpg', alt: 'Exterior view', offset: 'mb-8' },
+ // { src: '/exterior/exterior03.jpg', alt: 'Exterior view', offset: 'mt-12' },
+ // { src: '/exterior/exterior04.jpg', alt: 'Exterior view', offset: 'mb-12' },
   { src: '/exterior/exterior05.jpg', alt: 'Exterior view', offset: 'mt-8' },
   { src: '/exterior/exterior06.jpg', alt: 'Exterior view', offset: 'mb-8' },
   { src: '/exterior/exterior07.jpg', alt: 'Exterior view', offset: 'mt-12' },
   { src: '/exterior/exterior08.jpg', alt: 'Exterior view', offset: 'mb-12' },
-  { src: '/exterior/exterior09.jpg', alt: 'Exterior view', offset: 'mt-8' },
+ // { src: '/exterior/exterior09.jpg', alt: 'Exterior view', offset: 'mt-8' },
   { src: '/exterior/exterior010.jpg', alt: 'Exterior view', offset: 'mb-8' },
   { src: '/exterior/exterior011.jpg', alt: 'Exterior view', offset: 'mt-12' },
   { src: '/exterior/exterior012.jpg', alt: 'Exterior view', offset: 'mb-12' },
@@ -43,10 +43,10 @@ interior: [
 
 
     amenities: [
-      { src: '/images/property3.jpeg', alt: 'Swimming pool', offset: 'mt-8' },
-      { src: '/images/property7.jpeg', alt: 'Clubhouse', offset: 'mb-12' },
-      { src: '/images/property1.jpeg', alt: 'Gym', offset: 'mt-12' },
-      { src: '/images/property5.jpeg', alt: 'Kids play area', offset: 'mb-8' },
+      { src: '/images/property3.jpeg', alt: 'Amenities', offset: 'mt-8' },
+      { src: '/images/property7.jpeg', alt: 'Amenities', offset: 'mb-12' },
+      { src: '/images/property1.jpeg', alt: 'Amenities', offset: 'mt-12' },
+      { src: '/images/property5.jpeg', alt: 'Amenities', offset: 'mb-8' },
     ],
   };
 
@@ -231,7 +231,7 @@ interior: [
 
         {/* Premium Offerings Section */}
         <div className="mt-16 md:mt-20">
-          <div className="flex flex-col items-center">
+          {/* <div className="flex flex-col items-center">
             <h2 className="text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl">
               Premium Offerings for Elite Living
             </h2>
@@ -243,9 +243,9 @@ interior: [
               className="my-4"
               priority
             />
-          </div>
+          </div> */}
 
-          <div className="mt-8 grid grid-cols-1 gap-6 text-center sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-border-light sm:font-">
+          {/* <div className="mt-8 grid grid-cols-1 gap-6 text-center sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-border-light sm:font-">
             <div className="px-4">
               <p className="text-sm text-text-secondary sm:text-base">
                 <span className="font-semibold text-text-primary">Land Parcel:</span> 1300 sq ft
@@ -261,7 +261,7 @@ interior: [
                 <span className="font-semibold text-text-primary">Total Units:</span> 8 units
               </p>
             </div>
-          </div>
+          </div> */}
 
           {/* Visual Journey Title */}
           <div className="mt-12 flex flex-col items-center">
