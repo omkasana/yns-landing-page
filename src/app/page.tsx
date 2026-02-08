@@ -7,21 +7,19 @@ import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { LeadForm } from "@/components/LeadForm";
+import { LocationSection } from "@/components/LocationSection";
 import { OtherProjectsCarousel } from "@/components/OtherProjects";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 
 export default function Home() {
-
   return (
     <div className="min-h-screen bg-bg-main text-text-primary">
       {/* Navbar - mobile optimized */}
 
-
       <Header />
       {/* <Banner /> */}
       <main className="pt-16">
-
         <section className="relative overflow-hidden bg-bg-main min-h-[calc(100vh-200px)]">
           {/* Background image */}
           <div className="pointer-events-none absolute inset-0 bg-[url('/images/main-image3.png')] bg-cover bg-center bg-no-repeat" />
@@ -34,15 +32,17 @@ export default function Home() {
             {/* Left content */}
             <div className="flex flex-1 flex-col justify-center space-y-5 text-white">
               <p className="max-w-xl text-sm leading-relaxed sm:text-base">
-                Live in a thoughtfully planned residential community by YNS Infratech at
-                Indraprastha, Ghaziabad with secure access, open green areas, and excellent
-                connectivity to NCR.
+                Live in a thoughtfully planned residential community by YNS
+                Infratech at Indraprastha, Ghaziabad with secure access, open
+                green areas, and excellent connectivity to NCR.
               </p>
 
               {/* Quick highlights */}
               <div className="grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4">
                 <div className="rounded-md border border-border-light bg-amber-50 p-4 shadow-sm ">
-                  <p className="text-sm font-medium text-text-primary">Prime location</p>
+                  <p className="text-sm font-medium text-text-primary">
+                    Prime location
+                  </p>
                   <p className="mt-1 text-xs text-text-secondary sm:text-sm">
                     Easy access to schools, hospitals &amp; major roads.
                   </p>
@@ -58,14 +58,18 @@ export default function Home() {
                 </div>
 
                 <div className="rounded-md border border-border-light bg-amber-50 p-4 shadow-sm">
-                  <p className="text-sm font-medium text-text-primary">Gated &amp; secure</p>
+                  <p className="text-sm font-medium text-text-primary">
+                    Gated &amp; secure
+                  </p>
                   <p className="mt-1 text-xs text-text-secondary sm:text-sm">
                     Controlled entry, CCTV and peaceful surroundings.
                   </p>
                 </div>
 
                 <div className="rounded-md border border-border-light bg-amber-50 p-4 shadow-sm">
-                  <p className="text-sm font-medium text-text-primary">Loan assistance</p>
+                  <p className="text-sm font-medium text-text-primary">
+                    Loan assistance
+                  </p>
                   <p className="mt-1 text-xs text-text-secondary sm:text-sm">
                     Support from enquiry to registration &amp; possession.
                   </p>
@@ -97,19 +101,14 @@ export default function Home() {
             {/* Right form */}
 
             <LeadForm />
-
           </div>
         </section>
 
-
-
         {/* Hero Form & Content */}
-
 
         {/* NEW: Building Exterior Section (Image + Title + Description) */}
         <section className="bg-bg-surface py-12">
           <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
-
             <div className="mt-6 flex flex-col items-center md:mt-8">
               <h2 className="text-2xl font-semibold tracking-tight text-text-primary sm:text-3xl">
                 Overview
@@ -124,30 +123,27 @@ export default function Home() {
               />
 
               <p className="mx-auto mt-3 max-w-4xl text-center text-sm leading-relaxed text-text-secondary sm:text-base">
-                Our contemporary residential towers feature elegant facades, optimized natural
-                lighting, and premium finishes. Each apartment is designed to offer spacious
-                living with modern amenities, perfect for families seeking quality homes in
-                Ghaziabad's prime location.   Our contemporary residential towers feature elegant facades, optimized natural
-                lighting, and premium finishes. Each apartment is designed to offer spacious
-                living with modern amenities, perfect for families seeking quality homes in
-                Ghaziabad's prime location.  Our contemporary residential towers feature elegant facades, optimized natural
-                lighting, and premium finishes. Each apartment is designed to offer spacious
-                living with modern amenities, perfect for families seeking quality homes in
-                Ghaziabad's prime location.
+                Our contemporary residential towers feature elegant facades,
+                optimized natural lighting, and premium finishes. Each apartment
+                is designed to offer spacious living with modern amenities,
+                perfect for families seeking quality homes in Ghaziabad's prime
+                location. Our contemporary residential towers feature elegant
+                facades, optimized natural lighting, and premium finishes. Each
+                apartment is designed to offer spacious living with modern
+                amenities, perfect for families seeking quality homes in
+                Ghaziabad's prime location. Our contemporary residential towers
+                feature elegant facades, optimized natural lighting, and premium
+                finishes. Each apartment is designed to offer spacious living
+                with modern amenities, perfect for families seeking quality
+                homes in Ghaziabad's prime location.
               </p>
             </div>
-
-
           </div>
         </section>
-
-
 
         <ComponentTab />
 
         <AmenitiesSection />
-
-
 
         {/* Interior Gallery Section */}
         <section className="bg-bg-surface py-">
@@ -165,7 +161,8 @@ export default function Home() {
                 className="my-4"
               />
               <p className="mt-3 text-sm text-text-secondary sm:text-base text-center max-w-2xl">
-                Experience thoughtfully designed interiors with premium finishes and modern aesthetics
+                Experience thoughtfully designed interiors with premium finishes
+                and modern aesthetics
               </p>
             </div>
 
@@ -266,23 +263,21 @@ export default function Home() {
           </div>
         </section>
 
-
-
-
-
-
-
         {/* Image Carousel */}
         {/* <OtherProjectsCarousel /> */}
 
         {/* Highlights */}
-        <section id="highlights" className="border-t border-border-light bg-bg-main">
+        <section
+          id="highlights"
+          className="border-t border-border-light bg-bg-main"
+        >
           <div className="mx-auto max-w-6xl px-4 py-12 md:px-6 lg:px-8">
             <h2 className="text-center text-xl font-semibold tracking-tight sm:text-2xl">
               Project highlights
             </h2>
             <p className="mt-2 text-center text-sm text-text-secondary max-w-xl mx-auto">
-              Everything you need for comfortable, daily living in a well-connected part of Ghaziabad.
+              Everything you need for comfortable, daily living in a
+              well-connected part of Ghaziabad.
             </p>
 
             <div className="mt-8 grid gap-5 md:grid-cols-3">
@@ -291,8 +286,8 @@ export default function Home() {
                   Thoughtful planning
                 </p>
                 <p className="mt-2 text-sm text-text-secondary leading-relaxed">
-                  Efficient floor plans for 2 &amp; 3 BHK units with proper light,
-                  ventilation and usable balconies.
+                  Efficient floor plans for 2 &amp; 3 BHK units with proper
+                  light, ventilation and usable balconies.
                 </p>
               </div>
               <div className="rounded-2xl border border-border-light bg-bg-surface p-5">
@@ -300,7 +295,8 @@ export default function Home() {
                   Everyday convenience
                 </p>
                 <p className="mt-2 text-sm text-text-secondary leading-relaxed">
-                  Close to schools, daily markets, healthcare and public transport.
+                  Close to schools, daily markets, healthcare and public
+                  transport.
                 </p>
               </div>
               <div className="rounded-2xl border border-border-light bg-bg-surface p-5">
@@ -316,32 +312,9 @@ export default function Home() {
           </div>
         </section>
 
+        <ContactSection />
 
-
-
-<ContactSection/>
-
-
-        {/* Location */}
-        <section id="location" className="border-t border-border-light bg-bg-main">
-          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-10 md:flex-row md:items-center md:justify-between md:px-6 lg:px-8">
-            <div>
-              <h3 className="text-base font-semibold text-text-primary sm:text-lg">
-                Well-connected Indraprastha, Ghaziabad
-              </h3>
-              <p className="mt-1 text-sm text-text-secondary max-w-xl leading-relaxed">
-                Convenient access to Ghaziabad and NCR with proximity to key roads, schools and
-                everyday facilities makes it a practical choice for families.
-              </p>
-            </div>
-            <a
-              href="#enquiry"
-              className="inline-flex w-full items-center justify-center rounded-full border border-accent-primary bg-transparent px-5 py-3 text-sm font-medium text-accent-primary hover:bg-accent-primary hover:text-white transition-all md:w-auto"
-            >
-              Talk to our team
-            </a>
-          </div>
-        </section>
+        <LocationSection />
       </main>
 
       {/* Footer */}

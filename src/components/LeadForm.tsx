@@ -1,87 +1,127 @@
+"use client";
+
+import { useState } from "react";
+
+const SCRIPT_URL = process.env.NEXT_PUBLIC_GOOGLE_SCRIPT_URL!;
+
 export const LeadForm = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+  });
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showSuccess, setShowSuccess] = useState(false);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value,
+    });
+  };
+
+  const validate = () => {
+    if (!formData.name.trim()) {
+      alert("Enter your name");
+      return false;
+    }
+
+    if (!/^[0-9]{10}$/.test(formData.phone.trim())) {
+      alert("Enter valid 10 digit phone");
+      return false;
+    }
+
+    return true;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!validate()) return;
+
+    try {
+      setIsSubmitting(true);
+
+      await fetch(SCRIPT_URL, {
+        method: "POST",
+        body: JSON.stringify({
+          name: formData.name,
+          phone: formData.phone,
+          time: new Date().toLocaleString(),
+        }),
+      });
+
+      setShowSuccess(true);
+
+      setTimeout(() => {
+        setShowSuccess(false);
+        setFormData({ name: "", phone: "" });
+      }, 2000);
+    } catch (error) {
+      alert("Something went wrong");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <div id="enquiry" className="flex-1">
       <div className="mx-md w-full rounded-2xl border border-border-light bg-amber-50 p-6 shadow-xl">
         <h2 className="text-lg font-semibold text-text-primary">
           Request a call back
         </h2>
-        <p className="mt-1 text-xs text-text-secondary sm:text-sm">
-          Fill this quick form and our team will connect with you to share all
-          details about 2 &amp; 3 BHK apartments at Indraprastha, Ghaziabad.
-        </p>
 
-        <form className="mt-5 space-y-4">
-          <div>
-            <label className="mb-1 block text-xs font-medium text-text-primary">
-              Full name
-            </label>
-            <input
-              type="text"
-              placeholder="Enter your name"
-              className="w-full rounded-lg border border-border-light bg-bg-surface px-3 py-3 text-sm text-text-primary outline-none focus:border-accent-primary focus:bg-bg-main focus:ring-2 focus:ring-accent-primary/20"
-            />
-          </div>
-
-          <div className="mt-5 space-y-4">
+        {!showSuccess ? (
+          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
             <div>
-              <label className="mb-1 block text-xs font-medium text-text-primary">
+              <label className="mb-1 block text-xs font-medium">
+                Full name
+              </label>
+              <input
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                type="text"
+                placeholder="Enter your name"
+                className="w-full rounded-lg border px-3 py-3 text-sm outline-none focus:ring-2 focus:ring-accent-primary/20"
+              />
+            </div>
+
+            <div>
+              <label className="mb-1 block text-xs font-medium">
                 Phone number
               </label>
               <input
+                name="phone"
+                value={formData.phone}
+                onChange={handleChange}
                 type="tel"
                 placeholder="WhatsApp / mobile"
-                className="w-full rounded-lg border border-border-light bg-bg-surface px-3 py-3 text-sm text-text-primary outline-none focus:border-accent-primary focus:bg-bg-main focus:ring-2 focus:ring-accent-primary/20"
+                maxLength={10}
+                className="w-full rounded-lg border px-3 py-3 text-sm outline-none focus:ring-2 focus:ring-accent-primary/20"
               />
             </div>
-            {/* <div>
-              <label className="mb-1 block text-xs font-medium text-text-primary">
-                Email (optional)
-              </label>
-              <input
-                type="email"
-                placeholder="you@example.com"
-                className="w-full rounded-lg border border-border-light bg-bg-surface px-3 py-3 text-sm text-text-primary outline-none focus:border-accent-primary focus:bg-bg-main focus:ring-2 focus:ring-accent-primary/20"
-              />
-            </div> */}
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="mt-2 flex w-full items-center justify-center rounded-lg bg-accent-primary px-4 py-3.5 text-sm font-semibold text-bg-main shadow-lg hover:bg-accent-primary/90 disabled:opacity-60"
+            >
+              {isSubmitting ? "Submitting..." : "Request a call back"}
+            </button>
+          </form>
+        ) : (
+          <div className="py-6 text-center">
+            <p className="font-semibold text-green-600">
+              Thank you! We will call you shortly.
+            </p>
           </div>
+        )}
 
-          {/* <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label className="mb-1 block text-xs font-medium text-text-primary">
-                Preferred configuration
-              </label>
-              <select className="w-full rounded-lg border border-border-light bg-bg-surface px-3 py-3 text-sm text-text-primary outline-none focus:border-accent-primary focus:bg-bg-main focus:ring-2 focus:ring-accent-primary/20">
-                <option>2 BHK</option>
-                <option>3 BHK</option>
-                <option>2 or 3 BHK</option>
-              </select>
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-medium text-text-primary">
-                Budget range
-              </label>
-              <select className="w-full rounded-lg border border-border-light bg-bg-surface px-3 py-3 text-sm text-text-primary outline-none focus:border-accent-primary focus:bg-bg-main focus:ring-2 focus:ring-accent-primary/20">
-                <option>₹20L – ₹30L</option>
-                <option>₹30L – ₹40L</option>
-                <option>₹40L+</option>
-                <option>Undecided</option>
-              </select>
-            </div>
-          </div> */}
-
-          <button
-            type="submit"
-            className="mt-2 flex w-full items-center justify-center rounded-lg bg-accent-primary px-4 py-3.5 text-sm font-semibold text-bg-main shadow-lg shadow-accent-primary/20 transition hover:bg-accent-primary/90 focus:outline-none focus:ring-2 focus:ring-accent-primary focus:ring-offset-2 focus:ring-offset-bg-main"
-          >
-            Request a call back
-          </button>
-
-          <p className="pt-1 text-[11px] leading-snug text-text-secondary">
-            Your contact details are safe with us. Our team will only reach out
-            regarding YNS Infratech projects in Ghaziabad.
-          </p>
-        </form>
+        <p className="pt-3 text-[11px] text-text-secondary">
+          Your contact details are safe with us.
+        </p>
       </div>
     </div>
-  )
-}
+  );
+};
